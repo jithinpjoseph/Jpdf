@@ -1,13 +1,15 @@
-const CACHE = 'jpdf-v1';
-const ASSETS = [
-  '/jpdf/',
-  '/jpdf/index.html'
-];
+const CACHE = 'jpdf-v2';
 
 self.addEventListener('install', function(e) {
   e.waitUntil(
     caches.open(CACHE).then(function(cache) {
-      return cache.addAll(ASSETS);
+      return cache.addAll([
+        './',
+        './index.html',
+        './manifest.json',
+        './icon-192.png',
+        './icon-512.png'
+      ]);
     })
   );
   self.skipWaiting();
@@ -29,7 +31,7 @@ self.addEventListener('fetch', function(e) {
   e.respondWith(
     caches.match(e.request).then(function(cached) {
       return cached || fetch(e.request).catch(function() {
-        return caches.match('/jpdf/index.html');
+        return caches.match('./index.html');
       });
     })
   );

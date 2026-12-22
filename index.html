@@ -153,6 +153,46 @@ header {
   border-top: 1px solid var(--border);
 }
 .nav-mobile.open { display: flex; }
+  /* Top tool button bar — all tools selectable from the top */
+  .tool-bar {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px 10px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  .tool-bar::-webkit-scrollbar { display: none; }
+  .tool-bar .nav-tab {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all .18s;
+  }
+  .tool-bar .nav-tab:hover { color: var(--text); border-color: rgba(124,106,247,.45); }
+  .tool-bar .nav-tab.active {
+    background: rgba(124,106,247,.18);
+    border-color: rgba(124,106,247,.5);
+    color: var(--accent2);
+  }
+  @media (min-width: 681px) {
+    .tool-bar { justify-content: center; overflow-x: visible; flex-wrap: wrap; }
+    .nav-desktop { display: none; }
+  }
+
 .nav-mobile .nav-tab {
   padding: 11px 14px;
   border-radius: 9px;
@@ -636,7 +676,7 @@ header {
 <header>
   <div class="hdr-top">
     <div class="logo-wrap">
-      <span class="logo-name"><span class="logo-j">J</span><span class="logo-pdf">PDF</span></span><span style="font-size:11px;color:var(--accent2);border:1px solid var(--border);border-radius:99px;padding:1px 8px;margin-left:8px;letter-spacing:.05em;align-self:center">v1.1.2</span>
+      <span class="logo-name"><span class="logo-j">J</span><span class="logo-pdf">PDF</span></span><span style="font-size:11px;color:var(--accent2);border:1px solid var(--border);border-radius:99px;padding:1px 8px;margin-left:8px;letter-spacing:.05em;align-self:center">v1.2.0</span>
     </div>
     <!-- Desktop nav -->
     <nav class="nav-desktop">
@@ -660,6 +700,16 @@ header {
     <button class="nav-tab" data-page="merge" onclick="switchPage('merge');toggleNav()">🧩 Merge PDF</button>
     <button class="nav-tab" data-page="split" onclick="switchPage('split');toggleNav()">✂️ Split PDF</button>
     <button class="nav-tab" data-page="organize" onclick="switchPage('organize');toggleNav()">🗂️ Organize</button>
+  </nav>
+  <!-- Top tool buttons -->
+  <nav class="tool-bar" id="toolBar" aria-label="PDF tools">
+    <button class="nav-tab active" data-page="pdf2img" onclick="switchPage('pdf2img')">📄 PDF → Image</button>
+    <button class="nav-tab" data-page="img2pdf" onclick="switchPage('img2pdf')">🖼️ Image → PDF</button>
+    <button class="nav-tab" data-page="sign" onclick="switchPage('sign')">✍️ Signature</button>
+    <button class="nav-tab" data-page="compress" onclick="switchPage('compress')">⚡ Compress</button>
+    <button class="nav-tab" data-page="merge" onclick="switchPage('merge')">🧩 Merge</button>
+    <button class="nav-tab" data-page="split" onclick="switchPage('split')">✂️ Split</button>
+    <button class="nav-tab" data-page="organize" onclick="switchPage('organize')">🗂️ Organize</button>
   </nav>
 </header>
 <main class="app-main">
@@ -1479,6 +1529,11 @@ function switchPage(id){
   });
   document.getElementById('page-'+id).classList.add('active');
   document.getElementById('navMobile').classList.remove('open');
+  const tb=document.getElementById('toolBar');
+  const ab=tb?tb.querySelector('.nav-tab.active'):null;
+  if(tb&&ab&&tb.scrollWidth>tb.clientWidth){
+    tb.scrollTo({left:ab.offsetLeft-(tb.clientWidth-ab.clientWidth)/2,behavior:'smooth'});
+  }
 }
 
 // ════════════════════════════════════════

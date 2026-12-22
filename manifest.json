@@ -1,7 +1,7 @@
 {
   "name": "jPDF \u2014 PDF & Image Tools",
   "short_name": "jPDF",
-  "description": "Free offline PDF tool: PDF to image, image to PDF, add signature, compress PDF and images. No uploads, no sign-up.",
+  "description": "Free offline PDF tool: merge PDF, split PDF, organize pages, PDF to image, image to PDF, add signature, compress PDF and images. Files processed in browser, never uploaded.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

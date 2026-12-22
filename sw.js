@@ -1,4 +1,4 @@
-const CACHE = 'jpdf-v2';
+const CACHE = 'jpdf-v3';
 
 self.addEventListener('install', function(e) {
   e.waitUntil(
